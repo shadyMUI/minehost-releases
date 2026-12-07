@@ -1,11 +1,11 @@
 # MineHost
 
-Crea un server Minecraft sul tuo PC in un minuto: qualsiasi versione, mod e plugin con un clic, indirizzo per gli amici automatico. Gratis per Windows.
+Create a Minecraft server on your own PC in a minute: any version, mods and plugins in one click, an automatic address for your friends. Free for Windows.
 
-**[Scarica l'ultima versione](https://github.com/shadyMUI/minehost-releases/releases/latest)** · [Sito](https://shadymui.github.io/minehost-releases/)
+**[Download the latest version](https://github.com/shadyMUI/minehost-releases/releases/latest)** · [Website](https://shadymui.github.io/minehost-releases/)
 
-Questo repository contiene il sito di download (pubblicato con GitHub Pages) e le release con l'installer. L'app installata controlla qui se c'è un aggiornamento.
+This repository holds the download site (published with GitHub Pages) and the releases with the installer. The installed app checks here for updates.
 
-Problemi o idee? [Apri una segnalazione](https://github.com/shadyMUI/minehost-releases/issues).
+Problems or ideas? [Open an issue](https://github.com/shadyMUI/minehost-releases/issues).
 
-MineHost non è un prodotto ufficiale di Minecraft. Non è approvato da Mojang o Microsoft né associato a loro.
+MineHost is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.

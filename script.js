@@ -1,5 +1,5 @@
 // Picks a splash text like the Minecraft title screen.
-const SPLASHES = ['Niente code!', 'Java incluso!', 'Anche con CGNAT!', 'Backup automatici!', 'Pronto in pochi minuti!', 'Il mondo resta tuo!']
+const SPLASHES = ['No queues!', 'Java included!', 'Works behind CGNAT!', 'Automatic backups!', 'Ready in minutes!', 'Your world stays yours!']
 const splash = document.querySelector('[data-splash]')
 if (splash) splash.textContent = SPLASHES[Math.floor(Math.random() * SPLASHES.length)]
 
@@ -15,13 +15,13 @@ if (splash) splash.textContent = SPLASHES[Math.floor(Math.random() * SPLASHES.le
     if (!res.ok) throw new Error(String(res.status))
     const release = await res.json()
     const exe = (release.assets ?? []).find((asset) => asset.name.toLowerCase().endsWith('.exe'))
-    if (!exe) throw new Error('installer non trovato')
+    if (!exe) throw new Error('installer not found')
     for (const link of document.querySelectorAll('[data-download]')) link.href = exe.browser_download_url
     const mb = (exe.size / 1024 / 1024).toFixed(0)
-    const date = new Date(release.published_at).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })
-    const text = `Versione ${release.tag_name.replace(/^v/, '')} · ${mb} MB · ${date}`
+    const date = new Date(release.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+    const text = `Version ${release.tag_name.replace(/^v/, '')} · ${mb} MB · ${date}`
     for (const label of labels) label.textContent = text
   } catch {
-    for (const label of labels) label.textContent = 'Ultima versione su GitHub'
+    for (const label of labels) label.textContent = 'Latest version on GitHub'
   }
 })()
