@@ -3,201 +3,516 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MineHost: il tuo server Minecraft, sul tuo PC</title>
+    <title>MineHost: il tuo server Minecraft sul tuo PC</title>
     <meta
       name="description"
-      content="Crea un server Minecraft sul tuo PC in un minuto: qualsiasi versione, mod e plugin con un clic, indirizzo per gli amici automatico. Gratis per Windows."
+      content="Crea un server Minecraft sul tuo PC: Vanilla, Paper, Fabric, Forge e NeoForge, mod da Modrinth, indirizzo per gli amici e backup. Gratis per Windows 10 e 11."
     />
-    <meta property="og:title" content="MineHost: il tuo server Minecraft, sul tuo PC" />
-    <meta property="og:description" content="Qualsiasi versione, mod e plugin con un clic, indirizzo per gli amici automatico. Gratis per Windows." />
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="canonical" href="https://shadymui.github.io/minehost-releases/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MineHost: il tuo server Minecraft sul tuo PC" />
+    <meta
+      property="og:description"
+      content="Versioni, mod, indirizzo per gli amici e backup. MineHost crea il server sul tuo PC e ci pensa lui al resto."
+    />
+    <meta property="og:url" content="https://shadymui.github.io/minehost-releases/" />
     <meta property="og:image" content="https://shadymui.github.io/minehost-releases/assets/dashboard.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <header class="nav">
-      <a class="brand" href="#"><img src="assets/logo.svg" alt="" width="26" height="26" /> MineHost</a>
-      <nav>
-        <a href="#funzioni">Funzioni</a>
-        <a href="#come">Come funziona</a>
-        <a href="#faq">Domande</a>
-        <a class="btn small primary" href="#scarica" data-download>Scarica</a>
-      </nav>
+  <body id="top">
+    <a class="skip" href="#main">Salta al contenuto</a>
+
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <symbol id="i-grass" viewBox="0 0 16 16">
+        <rect x="1" y="1" width="14" height="14" fill="#0b0e13" />
+        <rect x="2" y="2" width="12" height="12" fill="#7b5433" />
+        <rect x="2" y="8" width="12" height="1" fill="#5c3b24" />
+        <rect x="2" y="2" width="12" height="5" fill="#6cc24a" />
+        <rect x="2" y="2" width="12" height="2" fill="#96e874" />
+        <rect x="2" y="6" width="12" height="2" fill="#5aae3c" />
+        <rect x="2" y="7" width="3" height="3" fill="#6cc24a" />
+        <rect x="6" y="7" width="2" height="2" fill="#6cc24a" />
+        <rect x="9" y="7" width="4" height="3" fill="#6cc24a" />
+        <rect x="13" y="7" width="1" height="2" fill="#6cc24a" />
+        <rect x="5" y="10" width="2" height="1" fill="#5c3b24" />
+        <rect x="9" y="9" width="1" height="1" fill="#5c3b24" />
+        <rect x="11" y="12" width="2" height="1" fill="#5c3b24" />
+        <rect x="4" y="12" width="1" height="1" fill="#5c3b24" />
+      </symbol>
+      <symbol id="i-craft" viewBox="0 0 16 16">
+        <rect x="1" y="1" width="14" height="14" fill="#0b0e13" />
+        <rect x="2" y="2" width="12" height="6" fill="#c8955a" />
+        <rect x="6" y="2" width="1" height="6" fill="#7a5433" />
+        <rect x="10" y="2" width="1" height="6" fill="#7a5433" />
+        <rect x="2" y="4" width="12" height="1" fill="#7a5433" />
+        <rect x="2" y="6" width="12" height="1" fill="#7a5433" />
+        <rect x="2" y="8" width="12" height="6" fill="#8a5f36" />
+        <rect x="2" y="8" width="12" height="1" fill="#a8763f" />
+        <rect x="3" y="10" width="3" height="3" fill="#6b4728" />
+        <rect x="10" y="10" width="3" height="3" fill="#6b4728" />
+        <rect x="2" y="13" width="12" height="1" fill="#4a3020" />
+      </symbol>
+      <symbol id="i-compass" viewBox="0 0 16 16">
+        <rect x="1" y="1" width="14" height="14" fill="#0b0e13" />
+        <rect x="3" y="2" width="10" height="12" fill="#c3c9d1" />
+        <rect x="2" y="3" width="12" height="10" fill="#c3c9d1" />
+        <rect x="4" y="3" width="8" height="10" fill="#232a33" />
+        <rect x="3" y="4" width="10" height="8" fill="#232a33" />
+        <rect x="7" y="4" width="2" height="4" fill="#e2584b" />
+        <rect x="8" y="5" width="1" height="3" fill="#ff8b7e" />
+        <rect x="7" y="9" width="2" height="3" fill="#e9eef3" />
+        <rect x="7" y="7" width="2" height="2" fill="#f4c542" />
+      </symbol>
+      <symbol id="i-server" viewBox="0 0 16 16">
+        <rect x="1" y="1" width="14" height="14" fill="#0b0e13" />
+        <rect x="2" y="2" width="12" height="12" fill="#2b323d" />
+        <rect x="2" y="2" width="12" height="3" fill="#3d4756" />
+        <rect x="4" y="5" width="8" height="2" fill="#131820" />
+        <rect x="4" y="8" width="8" height="2" fill="#131820" />
+        <rect x="4" y="11" width="8" height="2" fill="#131820" />
+        <rect x="12" y="11" width="2" height="2" fill="#6fe06a" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 16 16">
+        <rect x="4" y="1" width="8" height="1" fill="#0b0e13" />
+        <rect x="3" y="2" width="10" height="1" fill="#0b0e13" />
+        <rect x="2" y="3" width="12" height="8" fill="#0b0e13" />
+        <rect x="3" y="11" width="10" height="1" fill="#0b0e13" />
+        <rect x="4" y="12" width="8" height="1" fill="#0b0e13" />
+        <rect x="5" y="13" width="6" height="1" fill="#0b0e13" />
+        <rect x="6" y="14" width="4" height="1" fill="#0b0e13" />
+        <rect x="4" y="2" width="8" height="1" fill="#b9c0c9" />
+        <rect x="3" y="3" width="10" height="8" fill="#b9c0c9" />
+        <rect x="4" y="11" width="8" height="1" fill="#b9c0c9" />
+        <rect x="5" y="12" width="6" height="1" fill="#8c96a3" />
+        <rect x="6" y="13" width="4" height="1" fill="#8c96a3" />
+        <rect x="7" y="4" width="2" height="5" fill="#6cc24a" />
+        <rect x="5" y="6" width="6" height="2" fill="#6cc24a" />
+        <rect x="7" y="9" width="2" height="2" fill="#4c9a35" />
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 16 16">
+        <rect x="4" y="3" width="3" height="1" fill="#e2584b" />
+        <rect x="9" y="3" width="3" height="1" fill="#e2584b" />
+        <rect x="3" y="4" width="10" height="2" fill="#e2584b" />
+        <rect x="2" y="5" width="12" height="3" fill="#e2584b" />
+        <rect x="3" y="8" width="10" height="1" fill="#d24c41" />
+        <rect x="4" y="9" width="8" height="1" fill="#c9483d" />
+        <rect x="5" y="10" width="6" height="1" fill="#be3f35" />
+        <rect x="6" y="11" width="4" height="1" fill="#b2372e" />
+        <rect x="7" y="12" width="2" height="1" fill="#a9342b" />
+        <rect x="4" y="5" width="2" height="1" fill="#ff9c8f" />
+      </symbol>
+      <symbol id="i-chest" viewBox="0 0 16 16">
+        <rect x="1" y="3" width="14" height="12" fill="#0b0e13" />
+        <rect x="2" y="4" width="12" height="10" fill="#a8712f" />
+        <rect x="2" y="4" width="12" height="1" fill="#c98d42" />
+        <rect x="2" y="8" width="12" height="1" fill="#6b4423" />
+        <rect x="2" y="9" width="12" height="4" fill="#7d5228" />
+        <rect x="2" y="12" width="12" height="2" fill="#5c3b21" />
+        <rect x="4" y="5" width="1" height="3" fill="#8a5a2f" />
+        <rect x="11" y="5" width="1" height="3" fill="#8a5a2f" />
+        <rect x="7" y="7" width="2" height="4" fill="#e6c04b" />
+        <rect x="7" y="9" width="2" height="1" fill="#3a2412" />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 16 16">
+        <rect x="3" y="1" width="10" height="14" fill="#0b0e13" />
+        <rect x="4" y="2" width="8" height="12" fill="#8a5a2f" />
+        <rect x="4" y="2" width="2" height="12" fill="#6b4423" />
+        <rect x="6" y="3" width="6" height="10" fill="#f1e7c9" />
+        <rect x="7" y="4" width="4" height="1" fill="#c9bd9c" />
+        <rect x="7" y="6" width="4" height="1" fill="#c9bd9c" />
+        <rect x="7" y="8" width="4" height="1" fill="#c9bd9c" />
+        <rect x="10" y="2" width="2" height="4" fill="#6cc24a" />
+      </symbol>
+      <symbol id="i-pickaxe" viewBox="0 0 16 16">
+        <rect x="6" y="1" width="4" height="1" fill="#0b1418" />
+        <rect x="4" y="2" width="8" height="1" fill="#0b1418" />
+        <rect x="3" y="3" width="10" height="1" fill="#0b1418" />
+        <rect x="2" y="4" width="2" height="3" fill="#0b1418" />
+        <rect x="12" y="4" width="2" height="3" fill="#0b1418" />
+        <rect x="1" y="5" width="1" height="2" fill="#0b1418" />
+        <rect x="14" y="5" width="1" height="2" fill="#0b1418" />
+        <rect x="6" y="5" width="4" height="10" fill="#0b0e13" />
+        <rect x="6" y="2" width="4" height="1" fill="#7ff0e0" />
+        <rect x="5" y="3" width="6" height="1" fill="#5fd9c8" />
+        <rect x="4" y="4" width="1" height="2" fill="#5fd9c8" />
+        <rect x="11" y="4" width="1" height="2" fill="#3fb7a8" />
+        <rect x="2" y="5" width="1" height="1" fill="#5fd9c8" />
+        <rect x="13" y="5" width="1" height="1" fill="#3fb7a8" />
+        <rect x="7" y="5" width="2" height="9" fill="#8b5c36" />
+        <rect x="7" y="5" width="1" height="9" fill="#a97645" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 16 16">
+        <path fill="currentColor" d="M7 2h2v7h3l-4 4-4-4h3z" />
+        <path fill="currentColor" d="M3 13h10v2H3z" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 16 16">
+        <path fill="currentColor" d="M6.5 12.5 2 8l1.5-1.5 3 3 7-7L15 4z" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 16 16">
+        <path fill="currentColor" d="M4 2h3v2h3v2h3v2h-3v2H7v2H4z" />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 16 16">
+        <path fill="currentColor" d="M9 2h5v5h-2V5.4L8.4 9 7 7.6 10.6 4H9zM3 4h5v2H5v7h7v-3h2v5H3z" />
+      </symbol>
+    </svg>
+
+    <div class="sky" aria-hidden="true">
+      <div class="stars"></div>
+    </div>
+
+    <header class="site-nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#top" aria-label="MineHost, torna all'inizio">
+          <img src="assets/logo.svg" alt="" width="32" height="32" />
+          <span>MineHost</span>
+        </a>
+        <nav class="nav-links" aria-label="Principale">
+          <a href="#funzioni">Funzioni</a>
+          <a href="#come">Come funziona</a>
+          <a href="#schermate">Schermate</a>
+          <a href="#domande">Domande</a>
+          <a class="btn btn-small btn-primary" href="#scarica" data-download>Scarica</a>
+        </nav>
+      </div>
     </header>
 
-    <main>
+    <main id="main">
       <section class="hero" id="scarica">
-        <div class="hero-text">
-          <p class="eyebrow">Gratis · Windows 10 e 11</p>
-          <h1>Il tuo server Minecraft,<br /><span class="accent">sul tuo PC.</span></h1>
-          <p class="lead">
-            Come Aternos, ma senza code e senza limiti: il server gira sul tuo computer. Scegli la versione, installa mod e plugin con un clic e
-            MineHost crea da solo l'indirizzo da dare agli amici. Niente router, niente programmi strani.
-          </p>
-          <div class="cta">
-            <a class="btn primary big" href="https://github.com/shadyMUI/minehost-releases/releases/latest" data-download>
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3v11.2l4.1-4.1 1.4 1.4L12 18l-5.5-6.5 1.4-1.4 4.1 4.1V3h2zM4 19h16v2H4z" /></svg>
-              Scarica per Windows
-            </a>
-            <p class="small muted" id="version-info">Ultima versione su GitHub</p>
+        <div class="moon" aria-hidden="true"></div>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="led"></span> Windows 10 e 11 <span class="sep">·</span> Gratis</p>
+            <div class="title-wrap">
+              <h1>Il tuo server<br />Minecraft<br /><span class="green">sul tuo PC.</span></h1>
+              <span class="splash" data-splash>Niente code!</span>
+            </div>
+            <p class="lead">
+              Scegli versione e tipo, premi Avvia, manda l'indirizzo agli amici. MineHost scarica Java e il server, apre la porta sul router o
+              avvia il tunnel playit.gg, e salva il mondo quando spegni.
+            </p>
+            <div class="cta">
+              <a class="btn btn-primary btn-big" href="https://github.com/shadyMUI/minehost-releases/releases/latest" data-download>
+                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                Scarica per Windows
+              </a>
+              <a class="btn btn-ghost btn-big" href="#come">
+                <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg>
+                Come funziona
+              </a>
+            </div>
+            <p class="version" data-version-info>Ultima versione su GitHub</p>
+            <ul class="trust">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Installer da GitHub</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Aggiornamenti automatici</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Nessun account per iniziare</li>
+            </ul>
+          </div>
+
+          <div class="hero-shot">
+            <img class="sticker" src="assets/logo.svg" alt="" width="56" height="56" aria-hidden="true" />
+            <div class="mc-window">
+              <div class="mc-titlebar">
+                <span class="led"></span>
+                <span class="mc-name">MineHost</span>
+                <span class="mc-world">Sopravvivenza con gli amici</span>
+                <span class="mc-status">Acceso</span>
+              </div>
+              <img
+                src="assets/dashboard.png"
+                width="1184"
+                height="761"
+                alt="Dashboard di MineHost con la console del server, tre giocatori online, uso di CPU e RAM"
+              />
+            </div>
+            <p class="shot-note">Paper 1.21.4 · 3 amici online · console, CPU e RAM in diretta</p>
           </div>
         </div>
-        <div class="hero-shot">
-          <img src="assets/dashboard.png" alt="Il pannello di un server in MineHost con console, giocatori online e uso di CPU e RAM" />
+      </section>
+
+      <div class="terrain" aria-hidden="true"></div>
+
+      <section class="section features" id="funzioni">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">Funzioni</p>
+            <h2>Cosa trovi dentro</h2>
+            <p class="section-lead">
+              MineHost scarica il server giusto, tiene ordine tra mod, giocatori e backup, e ti dà un indirizzo da mandare agli amici.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature">
+              <div class="feature-icon"><svg aria-hidden="true"><use href="#i-grass" /></svg></div>
+              <h3>Tutte le versioni</h3>
+              <p>Vanilla, Paper, Fabric, Forge e NeoForge, dalla 1.7.10 alle snapshot. MineHost scarica il Java giusto (8, 17, 21 o 25) in una cartella sua.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg aria-hidden="true"><use href="#i-craft" /></svg></div>
+              <h3>Mod e plugin da Modrinth</h3>
+              <p>Cerchi dall'app e vedi solo quello che è compatibile con il server. Le dipendenze obbligatorie arrivano insieme, i modpack <code>.mrpack</code> si importano con un pulsante.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg aria-hidden="true"><use href="#i-compass" /></svg></div>
+              <h3>Indirizzo per gli amici</h3>
+              <p>MineHost chiede al router di aprire la porta e controlla da fuori che risponda. Con CGNAT o senza UPnP avvia playit.gg. L'indirizzo di rete locale resta sempre in vista.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg aria-hidden="true"><use href="#i-server" /></svg></div>
+              <h3>Il mondo resta al gruppo</h3>
+              <p>Il server vive in una cartella del tuo Google Drive. Un PC alla volta lo ospita, carica le modifiche ogni 10 minuti e lascia il posto se sparisce per 2,5 minuti.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg aria-hidden="true"><use href="#i-shield" /></svg></div>
+              <h3>Permessi per ogni amico</h3>
+              <p>Chi crea il server decide chi può ospitare, usare la console, gestire i giocatori, cambiare le regole, installare mod o ripristinare backup.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg aria-hidden="true"><use href="#i-heart" /></svg></div>
+              <h3>Giocatori sotto controllo</h3>
+              <p>Salute, fame, livello, dimensione e coordinate di ogni giocatore online. Da qui curi, sfami, teletrasporti, dai oggetti, cambi modalità, espelli o banni.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg aria-hidden="true"><use href="#i-chest" /></svg></div>
+              <h3>Backup del mondo</h3>
+              <p>Attiva il backup automatico e ogni spegnimento lascia una copia. Ripristini un salvataggio o importi un mondo da giocatore singolo.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg aria-hidden="true"><use href="#i-book" /></svg></div>
+              <h3>Log che si leggono</h3>
+              <p>Cerca negli avvii passati, filtra errori e avvisi, apri la cartella o carica il log su mclo.gs quando devi chiedere aiuto.</p>
+            </article>
+          </div>
+
+          <aside class="specs" aria-label="Requisiti e limiti">
+            <div class="spec">
+              <span>RAM del PC</span>
+              <strong>8 GB</strong>
+              <small>per pochi amici</small>
+            </div>
+            <div class="spec">
+              <span>Upload</span>
+              <strong>0,5-1 Mbit/s</strong>
+              <small>per giocatore</small>
+            </div>
+            <div class="spec">
+              <span>Sistema</span>
+              <strong>Windows 10/11</strong>
+              <small>64 bit</small>
+            </div>
+            <div class="spec">
+              <span>Server accesi</span>
+              <strong>1</strong>
+              <small>alla volta</small>
+            </div>
+          </aside>
         </div>
       </section>
 
-      <section class="features" id="funzioni">
-        <h2>Tutto quello che serve, niente di più</h2>
-        <div class="feature-grid">
-          <article>
-            <span class="icon">🧱</span>
-            <h3>Qualsiasi versione</h3>
-            <p>Vanilla, Paper, Fabric, Forge e NeoForge, dalla 1.7.10 all'ultima uscita, snapshot comprese. Java viene scaricato da solo, nella versione giusta.</p>
-          </article>
-          <article>
-            <span class="icon">🧩</span>
-            <h3>Mod e plugin con un clic</h3>
-            <p>Cerca su Modrinth direttamente nell'app: vedi solo ciò che è compatibile con il tuo server e le dipendenze si installano da sole. Importa anche i modpack.</p>
-          </article>
-          <article>
-            <span class="icon">🌍</span>
-            <h3>Indirizzo automatico</h3>
-            <p>MineHost apre la porta sul router da solo. Se il tuo provider non lo permette (CGNAT, IP condiviso) usa un tunnel gratuito, senza che tu debba configurare niente.</p>
-          </article>
-          <article>
-            <span class="icon">🤝</span>
-            <h3>Gioca anche a PC spento</h3>
-            <p>Condividi il server con gli amici tramite Google Drive: chiunque del gruppo può accenderlo dal proprio PC, con il mondo sempre aggiornato.</p>
-          </article>
-          <article>
-            <span class="icon">🛡️</span>
-            <h3>Tu sei l'amministratore</h3>
-            <p>Chi crea il server decide cosa possono fare gli amici: ospitare, usare la console, gestire i giocatori, installare mod o ripristinare backup.</p>
-          </article>
-          <article>
-            <span class="icon">❤️</span>
-            <h3>Pannello giocatori</h3>
-            <p>Vedi chi è online con salute, fame e posizione. Curali, teletrasportali, dai oggetti, cambia modalità, espelli o banna con un clic.</p>
-          </article>
-          <article>
-            <span class="icon">💾</span>
-            <h3>Backup automatici</h3>
-            <p>Ogni volta che spegni il server il mondo viene salvato. Ripristini una copia in un clic, o importi un mondo da giocatore singolo.</p>
-          </article>
-          <article>
-            <span class="icon">📜</span>
-            <h3>Console e log</h3>
-            <p>Console in tempo reale con comandi rapidi, log di tutti gli avvii con ricerca e filtro errori, e un link per condividerli quando chiedi aiuto.</p>
-          </article>
+      <section class="section how" id="come">
+        <div class="wrap">
+          <div class="section-head how-head">
+            <div>
+              <p class="kicker">Come funziona</p>
+              <h2>Dal download al primo blocco</h2>
+              <p class="section-lead">Tre passaggi. L'installer è l'unica cosa da scaricare a mano.</p>
+            </div>
+            <div class="advancement" aria-hidden="true">
+              <div class="adv-icon"><svg><use href="#i-grass" /></svg></div>
+              <div>
+                <span>Obiettivo sbloccato</span>
+                <strong>Il server è tuo</strong>
+              </div>
+            </div>
+          </div>
+
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num">1</span>
+              <div class="step-icon"><svg aria-hidden="true"><use href="#i-pickaxe" /></svg></div>
+              <h3>Installa</h3>
+              <p>Apri l'installer. Se Windows mostra l'avviso SmartScreen, premi Ulteriori informazioni e poi Esegui comunque. Gli aggiornamenti arrivano da soli.</p>
+            </li>
+            <li class="step">
+              <span class="step-num">2</span>
+              <div class="step-icon"><svg aria-hidden="true"><use href="#i-craft" /></svg></div>
+              <h3>Crea il server</h3>
+              <p>Nome, tipo e versione. Regola la RAM e accetta l'EULA: Java e il server si scaricano da soli. Con un modpack <code>.mrpack</code> importi anche mod e configurazioni.</p>
+            </li>
+            <li class="step">
+              <span class="step-num">3</span>
+              <div class="step-icon"><svg aria-hidden="true"><use href="#i-grass" /></svg></div>
+              <h3>Avvia e invita</h3>
+              <p>Premi Avvia, copia l'indirizzo e mandalo agli amici. In Minecraft: Multigiocatore, Aggiungi server. Sulla stessa rete puoi usare l'indirizzo LAN.</p>
+            </li>
+          </ol>
         </div>
       </section>
 
-      <section class="how" id="come">
-        <h2>Pronto in tre passi</h2>
-        <ol class="steps">
-          <li>
-            <span class="num">1</span>
-            <h3>Installa MineHost</h3>
-            <p>Scarica l'installer e aprilo. Si installa in pochi secondi e si aggiorna da solo.</p>
-          </li>
-          <li>
-            <span class="num">2</span>
-            <h3>Crea il server</h3>
-            <p>Dai un nome, scegli tipo e versione, accetta l'EULA di Minecraft. MineHost scarica tutto il necessario.</p>
-          </li>
-          <li>
-            <span class="num">3</span>
-            <h3>Premi Avvia</h3>
-            <p>Copia l'indirizzo che compare e mandalo agli amici: lo incollano in Minecraft → Multigiocatore e sono dentro.</p>
-          </li>
-        </ol>
-      </section>
+      <section class="section gallery" id="schermate">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">Schermate</p>
+            <h2>Com'è fatta l'app</h2>
+            <p class="section-lead">Screenshot presi dall'app, con un server Paper 1.21.4 acceso.</p>
+          </div>
 
-      <section class="gallery">
-        <h2>Uno sguardo all'app</h2>
-        <div class="gallery-grid">
-          <figure>
-            <img src="assets/players.png" alt="Pannello dei giocatori online con salute, fame e azioni" loading="lazy" />
-            <figcaption>Giocatori online, con azioni rapide</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/mods.png" alt="Ricerca e installazione di mod da Modrinth" loading="lazy" />
-            <figcaption>Mod e plugin da Modrinth</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/new.png" alt="Creazione guidata di un nuovo server" loading="lazy" />
-            <figcaption>Creazione guidata del server</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/home.png" alt="Elenco dei server" loading="lazy" />
-            <figcaption>Tutti i tuoi server in un posto</figcaption>
-          </figure>
+          <div class="gallery-grid">
+            <figure class="shot">
+              <div class="shot-frame">
+                <img src="assets/players.png" width="1184" height="761" alt="Pannello dei giocatori online con salute, fame e azioni rapide" loading="lazy" />
+              </div>
+              <figcaption><strong>Giocatori</strong> Salute, fame, coordinate e azioni rapide.</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-frame">
+                <img src="assets/mods.png" width="1184" height="761" alt="Ricerca e installazione di mod da Modrinth dentro MineHost" loading="lazy" />
+              </div>
+              <figcaption><strong>Mod e plugin</strong> Ricerca su Modrinth filtrata per il tuo server.</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-frame">
+                <img src="assets/new.png" width="1184" height="761" alt="Creazione guidata di un nuovo server con tipo, versione e RAM" loading="lazy" />
+              </div>
+              <figcaption><strong>Nuovo server</strong> Tipo, versione, RAM e regole del mondo.</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-frame">
+                <img src="assets/home.png" width="1184" height="761" alt="Elenco dei server di MineHost con lo stato di ciascuno" loading="lazy" />
+              </div>
+              <figcaption><strong>I miei server</strong> Tutti i mondi con lo stato in tempo reale.</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
-      <section class="faq" id="faq">
-        <h2>Domande frequenti</h2>
-        <details>
-          <summary>È davvero gratis?</summary>
-          <p>Sì. Il server gira sul tuo PC, quindi non paghi nessun hosting. Anche il tunnel (playit.gg) e Google Drive per i server condivisi hanno piani gratuiti.</p>
-        </details>
-        <details>
-          <summary>Windows mi dice "Windows ha protetto il PC". È sicuro?</summary>
-          <p>
-            Succede con le app nuove che non hanno ancora un certificato di firma a pagamento. Premi <strong>Ulteriori informazioni</strong> e poi
-            <strong>Esegui comunque</strong>. Puoi sempre controllare da dove arriva il file: viene scaricato direttamente dalle release di GitHub.
-          </p>
-        </details>
-        <details>
-          <summary>I miei amici devono installare qualcosa?</summary>
-          <p>
-            No: a loro basta Minecraft Java Edition e l'indirizzo che gli mandi. Se il server ha delle mod, devono installare le stesse mod sul loro
-            Minecraft. MineHost serve solo a chi vuole ospitare il server, o a chi fa parte di un server condiviso.
-          </p>
-        </details>
-        <details>
-          <summary>Ho Iliad, Fastweb o una connessione mobile. Funziona?</summary>
-          <p>
-            Sì. Con queste connessioni spesso il router non può aprire porte (CGNAT o IP condiviso): MineHost se ne accorge e ti propone di
-            collegare con un clic un account gratuito di playit.gg, che crea un indirizzo raggiungibile da tutti.
-          </p>
-        </details>
-        <details>
-          <summary>Quanto deve essere potente il PC?</summary>
-          <p>
-            Per qualche amico bastano un processore recente e 8 GB di RAM (MineHost ne dedica al server una parte, regolabile). Con molte mod
-            servono più RAM. Conta anche la connessione: ogni giocatore usa circa 0,5–1 Mbit/s in upload.
-          </p>
-        </details>
-        <details>
-          <summary>Funziona con Minecraft Bedrock (telefono, console)?</summary>
-          <p>Per ora no: MineHost crea server per Minecraft Java Edition.</p>
-        </details>
-        <details>
-          <summary>Come funzionano i server condivisi?</summary>
-          <p>
-            Il mondo viene salvato in una cartella del Google Drive di chi lo condivide. Chi preme Avvia scarica l'ultima versione, la ospita e
-            allo spegnimento la ricarica per gli altri. Una sola persona alla volta può ospitarlo e MineHost lo impedisce da solo.
-          </p>
-        </details>
+      <section class="section faq" id="domande">
+        <div class="wrap faq-layout">
+          <div>
+            <div class="section-head">
+              <p class="kicker">Domande</p>
+              <h2>Domande frequenti</h2>
+            </div>
+
+            <div class="faq-list">
+              <details>
+                <summary>È davvero gratis?</summary>
+                <p>Sì. Il server usa il tuo PC, quindi non paghi un hosting. playit.gg e Google Drive hanno piani gratuiti sufficienti per un gruppo di amici. Restano da parte tua l'elettricità e la connessione.</p>
+              </details>
+              <details>
+                <summary>Windows dice che l'app non è sicura. Cosa faccio?</summary>
+                <p>L'installer non ha un certificato di firma a pagamento, quindi SmartScreen chiede conferma. Apri <strong>Ulteriori informazioni</strong> e scegli <strong>Esegui comunque</strong>. Il file arriva dalle release GitHub di MineHost.</p>
+              </details>
+              <details>
+                <summary>Gli amici devono installare MineHost?</summary>
+                <p>No. A loro bastano Minecraft Java Edition e l'indirizzo del server. Se il server usa delle mod, devono installare le stesse mod nel loro Minecraft. MineHost serve a chi ospita o partecipa a un server condiviso.</p>
+              </details>
+              <details>
+                <summary>Ho Iliad, Fastweb o una connessione mobile. Funziona?</summary>
+                <p>MineHost prova UPnP e verifica la porta da fuori. Se il provider usa CGNAT o il router non collabora, ti propone playit.gg: colleghi un account gratuito una volta e il tunnel parte da solo.</p>
+              </details>
+              <details>
+                <summary>Quanta RAM serve?</summary>
+                <p>8 GB sul PC bastano per pochi amici. Con molte mod serve di più: MineHost consiglia una quantità in base alla RAM del computer e la puoi cambiare dal cursore. In upload conta circa 0,5-1 Mbit/s per giocatore.</p>
+              </details>
+              <details>
+                <summary>Funziona con Minecraft Bedrock, telefono o console?</summary>
+                <p>No. MineHost crea server per Minecraft Java Edition.</p>
+              </details>
+              <details>
+                <summary>Come funziona il server condiviso?</summary>
+                <p>Il mondo sta in una cartella del Google Drive di chi condivide. Chi preme Avvia scarica l'ultima versione, ospita e ricarica le modifiche ogni 10 minuti. Se l'host si disconnette per 2,5 minuti, un altro amico può prendere il posto.</p>
+              </details>
+              <details>
+                <summary>Posso accendere due server insieme?</summary>
+                <p>No, un server alla volta: ognuno vuole la sua RAM e la sua porta. Puoi crearne e configurarne quanti vuoi, ma solo uno gira.</p>
+              </details>
+              <details>
+                <summary>Ci sono CurseForge e i modpack Quilt?</summary>
+                <p>No. MineHost usa Modrinth, che copre mod, plugin e modpack <code>.mrpack</code> senza bisogno di una chiave API. I modpack Quilt non sono supportati.</p>
+              </details>
+              <details>
+                <summary>Dove finiscono server e backup?</summary>
+                <p>In <code>%APPDATA%\MineHost</code>, nelle cartelle <code>servers</code>, <code>backups</code>, <code>java</code> e <code>tools</code>. Se disinstalli l'app restano lì; puoi cancellarli a mano quando vuoi.</p>
+              </details>
+            </div>
+          </div>
+
+          <aside class="faq-side">
+            <div class="side-card">
+              <div class="side-icon"><svg aria-hidden="true"><use href="#i-book" /></svg></div>
+              <h3>Non trovi la risposta?</h3>
+              <p class="small">Apri una segnalazione su GitHub. Se il problema riguarda il server, allega il log dalla scheda <strong>Log</strong>.</p>
+              <a class="btn btn-small" href="https://github.com/shadyMUI/minehost-releases/issues">
+                <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+                Apri una segnalazione
+              </a>
+              <a class="text-link" href="https://github.com/shadyMUI/minehost-releases">Tutte le versioni su GitHub</a>
+            </div>
+          </aside>
+        </div>
       </section>
 
-      <section class="final-cta">
-        <h2>Accendi il tuo server stasera</h2>
-        <a class="btn primary big" href="https://github.com/shadyMUI/minehost-releases/releases/latest" data-download>Scarica MineHost per Windows</a>
+      <section class="download" id="download">
+        <div class="wrap">
+          <div class="download-card">
+            <div class="advancement advancement-center" aria-hidden="true">
+              <div class="adv-icon"><svg><use href="#i-grass" /></svg></div>
+              <div>
+                <span>Obiettivo sbloccato</span>
+                <strong>Server pronto</strong>
+              </div>
+            </div>
+            <h2>Scarica MineHost</h2>
+            <p class="download-lead">Windows 10 e 11, 64 bit. Gratis. L'installer arriva dalle release GitHub e si aggiorna da solo.</p>
+            <div class="cta cta-center">
+              <a class="btn btn-primary btn-big" href="https://github.com/shadyMUI/minehost-releases/releases/latest" data-download>
+                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                Scarica per Windows
+              </a>
+            </div>
+            <p class="version" data-version-info>Ultima versione su GitHub</p>
+            <p class="small muted">Nessun account. I server restano sul tuo PC.</p>
+          </div>
+        </div>
       </section>
     </main>
 
-    <footer>
-      <p>
-        <a href="https://github.com/shadyMUI/minehost-releases/releases">Tutte le versioni</a> ·
-        <a href="https://github.com/shadyMUI/minehost-releases/issues">Segnala un problema</a>
-      </p>
-      <p class="small muted">
-        MineHost non è un prodotto ufficiale di Minecraft. Non è approvato da Mojang o Microsoft né associato a loro. Minecraft è un marchio
-        di Mojang Synergies AB.
-      </p>
+    <footer class="site-footer">
+      <div class="footer-ground" aria-hidden="true"></div>
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <img src="assets/logo.svg" alt="" width="32" height="32" />
+            <span>MineHost</span>
+          </a>
+          <p class="small">Server Minecraft sul tuo PC, con gli amici.</p>
+        </div>
+        <nav class="footer-links" aria-label="Link del sito">
+          <div>
+            <span>MineHost</span>
+            <a href="#funzioni">Funzioni</a>
+            <a href="#come">Come funziona</a>
+            <a href="#domande">Domande</a>
+            <a href="#download">Scarica</a>
+          </div>
+          <div>
+            <span>GitHub</span>
+            <a href="https://github.com/shadyMUI/minehost-releases/releases">Tutte le versioni</a>
+            <a href="https://github.com/shadyMUI/minehost-releases/issues">Segnala un problema</a>
+            <a href="https://github.com/shadyMUI/minehost-releases">Repository del sito</a>
+          </div>
+        </nav>
+      </div>
+      <div class="wrap legal">
+        <p>
+          MineHost non è un prodotto ufficiale di Minecraft. Non è approvato da Mojang o Microsoft né associato a loro. Minecraft è un marchio di
+          Mojang Synergies AB.
+        </p>
+      </div>
     </footer>
 
     <script src="script.js"></script>
