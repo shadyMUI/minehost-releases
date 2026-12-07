@@ -1014,7 +1014,7 @@ details p {
 
 .download-card {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   padding: clamp(36px, 6vw, 64px) clamp(20px, 4vw, 48px);
   text-align: center;
   background: linear-gradient(180deg, #1f2734, #151b25);
@@ -1322,5 +1322,111 @@ details p {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- download split button ---------- */
+
+.dl-split {
+  position: relative;
+  display: inline-flex;
+  text-align: left;
+}
+
+.dl-main {
+  /* the arrow button takes the right edge */
+  margin-right: -3px;
+}
+
+.dl-toggle {
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+.dl-toggle .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.dl-toggle[aria-expanded='true'] .icon {
+  transform: rotate(180deg);
+}
+
+.dl-menu {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 0;
+  z-index: 30;
+  min-width: 100%;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-2);
+  border: 3px solid var(--border);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.08),
+    0 6px 0 #04060a;
+}
+
+.dl-menu[hidden] {
+  display: none;
+}
+
+.dl-menu a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.dl-menu a + a {
+  border-top: 2px solid var(--line);
+}
+
+.dl-menu a:hover,
+.dl-menu a:focus-visible {
+  background: var(--panel-3);
+  outline: none;
+}
+
+.dl-menu strong {
+  font-family: var(--pixel);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.dl-menu small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.dl-menu a[data-current] strong::after {
+  content: ' (your system)';
+  color: var(--green-2);
+}
+
+.cta-center .dl-menu {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 640px) {
+  .dl-split {
+    width: 100%;
+  }
+
+  .dl-split .dl-main {
+    flex: 1;
+  }
+
+  .dl-menu,
+  .cta-center .dl-menu {
+    width: 100%;
+    left: 0;
+    transform: none;
   }
 }

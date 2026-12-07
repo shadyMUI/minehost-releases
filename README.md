@@ -1,6 +1,6 @@
 # MineHost
 
-Create a Minecraft server on your own PC in a minute: any version, mods and plugins in one click, an automatic address for your friends. Free for Windows.
+Create a Minecraft server on your own PC in a minute: any version, mods and plugins in one click, an automatic address for your friends. Free for Windows and Linux.
 
 **[Download the latest version](https://github.com/shadyMUI/minehost-releases/releases/latest)** · [Website](https://shadymui.github.io/minehost-releases/)
 

@@ -6,7 +6,7 @@
     <title>MineHost: your Minecraft server on your own PC</title>
     <meta
       name="description"
-      content="Create a Minecraft server on your own PC: Vanilla, Paper, Fabric, Forge and NeoForge, mods from Modrinth, an address for your friends and backups. Free for Windows 10 and 11."
+      content="Create a Minecraft server on your own PC: Vanilla, Paper, Fabric, Forge and NeoForge, mods from Modrinth, an address for your friends and backups. Free for Windows 10 and 11 and Linux."
     />
     <meta name="theme-color" content="#0b1020" />
     <link rel="canonical" href="https://shadymui.github.io/minehost-releases/" />
@@ -144,6 +144,9 @@
         <rect x="7" y="5" width="2" height="9" fill="#8b5c36" />
         <rect x="7" y="5" width="1" height="9" fill="#a97645" />
       </symbol>
+      <symbol id="i-chevron" viewBox="0 0 16 16">
+        <path fill="currentColor" d="M3 5h2v2h2v2h2V7h2V5h2v2h-2v2h-2v2H7V9H5V7H3z" />
+      </symbol>
       <symbol id="i-download" viewBox="0 0 16 16">
         <path fill="currentColor" d="M7 2h2v7h3l-4 4-4-4h3z" />
         <path fill="currentColor" d="M3 13h10v2H3z" />
@@ -174,7 +177,7 @@
           <a href="#come">How it works</a>
           <a href="#schermate">Screenshots</a>
           <a href="#domande">FAQ</a>
-          <a class="btn btn-small btn-primary" href="#scarica" data-download>Download</a>
+          <a class="btn btn-small btn-primary" href="#scarica">Download</a>
         </nav>
       </div>
     </header>
@@ -184,7 +187,7 @@
         <div class="moon" aria-hidden="true"></div>
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="led"></span> Windows 10 &amp; 11 <span class="sep">·</span> Free</p>
+            <p class="eyebrow"><span class="led"></span> Windows &amp; Linux <span class="sep">·</span> Free</p>
             <div class="title-wrap">
               <h1>Your own<br />Minecraft server<br /><span class="green">on your PC.</span></h1>
               <span class="splash" data-splash>No queues!</span>
@@ -194,10 +197,21 @@
               your router or starts the playit.gg tunnel, and saves the world when you stop.
             </p>
             <div class="cta">
-              <a class="btn btn-primary btn-big" href="https://github.com/shadyMUI/minehost-releases/releases/latest" data-download>
-                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
-                Download for Windows
-              </a>
+              <div class="dl-split" data-dl>
+                <a class="btn btn-primary btn-big dl-main" href="https://github.com/shadyMUI/minehost-releases/releases/latest" data-download-main>
+                  <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                  <span data-dl-label>Download for Windows</span>
+                </a>
+                <button class="btn btn-primary btn-big dl-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Other downloads" data-dl-toggle>
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+                </button>
+                <div class="dl-menu" role="menu" hidden>
+                  <a role="menuitem" href="https://github.com/shadyMUI/minehost-releases/releases/latest" data-os-link="windows"><strong>Windows</strong><small>Installer · .exe · Windows 10 &amp; 11</small></a>
+                  <a role="menuitem" href="https://github.com/shadyMUI/minehost-releases/releases/latest" data-os-link="appimage"><strong>Linux · AppImage</strong><small>Any distribution · nothing to install</small></a>
+                  <a role="menuitem" href="https://github.com/shadyMUI/minehost-releases/releases/latest" data-os-link="deb"><strong>Linux · .deb</strong><small>Ubuntu, Debian, Mint, Pop!_OS</small></a>
+                  <a role="menuitem" href="https://github.com/shadyMUI/minehost-releases/releases" target="_blank" rel="noopener"><strong>All downloads</strong><small>Every version on GitHub</small></a>
+                </div>
+              </div>
               <a class="btn btn-ghost btn-big" href="#come">
                 <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg>
                 How it works
@@ -467,12 +481,23 @@
               </div>
             </div>
             <h2>Download MineHost</h2>
-            <p class="download-lead">Windows 10 &amp; 11, 64 bit. Free. The installer comes from GitHub releases and updates itself.</p>
+            <p class="download-lead">Windows 10 &amp; 11 and Linux, 64 bit. Free. The installer comes from GitHub releases and updates itself.</p>
             <div class="cta cta-center">
-              <a class="btn btn-primary btn-big" href="https://github.com/shadyMUI/minehost-releases/releases/latest" data-download>
-                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
-                Download for Windows
-              </a>
+              <div class="dl-split" data-dl>
+                <a class="btn btn-primary btn-big dl-main" href="https://github.com/shadyMUI/minehost-releases/releases/latest" data-download-main>
+                  <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                  <span data-dl-label>Download for Windows</span>
+                </a>
+                <button class="btn btn-primary btn-big dl-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Other downloads" data-dl-toggle>
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+                </button>
+                <div class="dl-menu" role="menu" hidden>
+                  <a role="menuitem" href="https://github.com/shadyMUI/minehost-releases/releases/latest" data-os-link="windows"><strong>Windows</strong><small>Installer · .exe · Windows 10 &amp; 11</small></a>
+                  <a role="menuitem" href="https://github.com/shadyMUI/minehost-releases/releases/latest" data-os-link="appimage"><strong>Linux · AppImage</strong><small>Any distribution · nothing to install</small></a>
+                  <a role="menuitem" href="https://github.com/shadyMUI/minehost-releases/releases/latest" data-os-link="deb"><strong>Linux · .deb</strong><small>Ubuntu, Debian, Mint, Pop!_OS</small></a>
+                  <a role="menuitem" href="https://github.com/shadyMUI/minehost-releases/releases" target="_blank" rel="noopener"><strong>All downloads</strong><small>Every version on GitHub</small></a>
+                </div>
+              </div>
             </div>
             <p class="version" data-version-info>Latest version on GitHub</p>
             <p class="small muted">No account. The servers stay on your PC.</p>
