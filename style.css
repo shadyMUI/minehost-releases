@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Press+Start+2P&display=swap');
 
 :root {
-  --bg: #080b12;
+  --bg: #0e1114;
   --panel: #171d28;
   --panel-2: #202734;
   --panel-3: #2a3342;
@@ -9,8 +9,8 @@
   --line: #2c3542;
   --text: #edf3f7;
   --muted: #9fadba;
-  --green: #6cc24a;
-  --green-2: #8fe36b;
+  --green: #6cbb4a;
+  --green-2: #83d85d;
   --green-3: #4c9a35;
   --gold: #f4c542;
   --diamond: #63e6d4;
@@ -1060,6 +1060,34 @@ details p {
 
 .download .version {
   margin-top: 16px;
+}
+
+.android-beta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding: 22px 26px;
+  background: linear-gradient(180deg, #1f2734, #151b25);
+  border: 4px solid var(--border);
+  box-shadow:
+    inset 0 0 0 3px #2f3946,
+    0 6px 0 rgba(0, 0, 0, 0.3);
+}
+
+.android-beta .kicker {
+  margin: 0 0 4px;
+}
+
+.android-beta h3 {
+  margin: 0 0 6px;
+}
+
+.android-beta p {
+  max-width: 60ch;
+  margin: 0;
 }
 
 /* ---------- footer ---------- */

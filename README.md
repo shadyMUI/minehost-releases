@@ -1,4 +1,4 @@
-# MineHost
+# Serverstead
 
 Create a Minecraft server on your own PC in a minute: any version, mods and plugins in one click, an automatic address for your friends. Free for Windows and Linux.
 
@@ -8,4 +8,4 @@ This repository holds the download site (published with GitHub Pages) and the re
 
 Problems or ideas? [Open an issue](https://github.com/shadyMUI/minehost-releases/issues).
 
-MineHost is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.
+Serverstead is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.
