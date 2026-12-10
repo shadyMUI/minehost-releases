@@ -187,7 +187,7 @@
         <div class="moon" aria-hidden="true"></div>
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="led"></span> Windows, Linux &amp; macOS <span class="sep">·</span> Android beta <span class="sep">·</span> Free</p>
+            <p class="eyebrow"><span class="led"></span> Windows, Linux &amp; macOS <span class="sep">·</span> Android beta <span class="sep">·</span> iOS preview <span class="sep">·</span> Free</p>
             <div class="title-wrap">
               <h1>Your own<br />Minecraft server<br /><span class="green">on your PC.</span></h1>
               <span class="splash" data-splash>No queues!</span>
@@ -439,6 +439,10 @@
                 <p>8 GB on the PC is enough for a few friends. With many mods you need more: Serverstead suggests an amount based on your computer's RAM and you can change it with the slider. Upload needs about 0.5-1 Mbit/s per player.</p>
               </details>
               <details>
+                <summary>Can I install Serverstead on an iPhone?</summary>
+                <p>The iPhone app is a companion: it checks status and sends RCON commands to a server on your PC. iOS cannot host a server, because it has no Java and does not allow downloaded server binaries. The GitHub artifact is a Simulator build for developers, not an IPA. A real iPhone install needs Apple signing.</p>
+              </details>
+              <details>
                 <summary>Does it work with Bedrock, phones or consoles?</summary>
                 <p>Yes. Serverstead creates Java, Bedrock and Java + Bedrock servers. With <strong>Java + Bedrock</strong>, Paper runs with Geyser, so phones, tablets and consoles on Bedrock can join the same world as Java players. The pure Bedrock server needs a 64-bit Intel or AMD device; on a phone use Java + Bedrock.</p>
               </details>
@@ -519,6 +523,17 @@
             <a class="btn btn-ghost" href="https://github.com/shadyMUI/minehost-releases/releases/latest" data-os-link="android">
               <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
               Download APK
+            </a>
+          </div>
+          <div class="android-beta">
+            <div>
+              <p class="kicker">iOS</p>
+              <h3>iOS companion (developer preview)</h3>
+              <p class="small">The iPhone app checks status and sends RCON commands to a server running on your PC. iOS cannot host a server: it has no Java and no long background process. The GitHub artifact is a Simulator build, not an IPA.</p>
+            </div>
+            <a class="btn btn-ghost" href="https://github.com/shadyMUI/minehost-releases/releases/tag/v0.1.9">
+              <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+              Simulator build
             </a>
           </div>
         </div>
